@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>L'Osteria 12 — Vinski podrum &amp; talijanska kuhinja | Zadar</title>
+<meta name="description" content="L'Osteria 12 — intimna talijanska osteria u Zadru. Vino, domaća pasta i topla večernja svjetlost u srcu staroga grada. Prenota un tavolo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#1A1012; --bg-2:#221619; --bg-3:#2B1B1F; --burgundy:#7C2233; --burgundy-2:#9A2E40;
+  --brass:#C9A24B; --brass-soft:#D8B96E; --cream:#F2E8DA; --cream-soft:rgba(242,232,218,.7);
+  --line:rgba(242,232,218,.14);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg); color:var(--cream);
+  font-family:'DM Sans',sans-serif; font-size:17px; line-height:1.75;
+  -webkit-font-smoothing:antialiased; overflow-x:hidden;
+}
+h1,h2,h3,h4{font-family:'Cormorant Garamond',serif; font-weight:500; line-height:1.05; letter-spacing:.005em}
+img{display:block; max-width:100%}
+a{color:inherit; text-decoration:none}
+.wrap{max-width:1200px; margin:0 auto; padding:0 30px}
+.eyebrow{font-family:'DM Sans',sans-serif; font-size:.72rem; letter-spacing:.36em; text-transform:uppercase; font-weight:500; color:var(--brass)}
+.btn{
+  font-family:'DM Sans',sans-serif; font-size:.76rem; letter-spacing:.22em; text-transform:uppercase; font-weight:500;
+  display:inline-block; padding:16px 32px; background:var(--burgundy); color:var(--cream);
+  border:1px solid var(--burgundy); border-radius:1px; transition:.4s ease; cursor:pointer;
+}
+.btn:hover{background:var(--burgundy-2); border-color:var(--burgundy-2); transform:translateY(-2px)}
+.btn-brass{background:transparent; color:var(--brass); border:1px solid rgba(201,162,75,.5)}
+.btn-brass:hover{background:var(--brass); color:var(--bg); border-color:var(--brass)}
+
+/* HEADER */
+header{position:fixed; top:0; left:0; right:0; z-index:120; padding:24px 0; transition:.45s ease}
+header.scrolled{background:rgba(26,16,18,.86); backdrop-filter:blur(12px); padding:15px 0; border-bottom:1px solid var(--line)}
+.nav{display:flex; align-items:center; justify-content:space-between}
+.logo{font-family:'Cormorant Garamond',serif; font-size:1.7rem; font-weight:600; letter-spacing:.03em; color:var(--cream)}
+.logo span{color:var(--brass)}
+.nav-links{display:flex; gap:36px; align-items:center}
+.nav-links a{font-family:'DM Sans',sans-serif; font-size:.78rem; letter-spacing:.14em; text-transform:uppercase; color:var(--cream-soft); transition:.25s}
+.nav-links a:hover{color:var(--brass)}
+.nav-cta{padding:11px 22px; font-size:.7rem}
+.burger{display:none; flex-direction:column; gap:5px; cursor:pointer; background:none; border:none}
+.burger span{width:26px; height:2px; background:var(--cream); transition:.3s}
+
+/* HERO */
+.hero{position:relative; min-height:100vh; display:flex; align-items:flex-end; overflow:hidden; padding-bottom:9vh}
+.hero-bg{position:absolute; inset:0; z-index:0; overflow:hidden}
+.hero-bg img{width:100%; height:100%; object-fit:cover; transform:scale(1.18); filter:brightness(.5) saturate(1.1)}
+.hero-bg::after{content:''; position:absolute; inset:0;
+  background:linear-gradient(180deg, rgba(26,16,18,.55) 0%, rgba(26,16,18,.2) 40%, rgba(26,16,18,.95) 100%)}
+.hero-inner{position:relative; z-index:2; max-width:900px}
+.hero .eyebrow{margin-bottom:24px; display:block}
+.hero h1{font-size:clamp(3.4rem,9vw,8rem); margin-bottom:22px; color:var(--cream); font-weight:500}
+.hero h1 .word{display:inline-block; overflow:hidden; vertical-align:top}
+.hero h1 .word i{display:inline-block; font-style:normal}
+.hero h1 em{font-style:italic; color:var(--brass)}
+.hero-tag{font-size:clamp(1.05rem,2.2vw,1.4rem); color:var(--cream-soft); max-width:560px; margin-bottom:36px; font-weight:300}
+.hero-cta{display:flex; gap:16px; flex-wrap:wrap}
+
+/* SECTIONS */
+.pad{padding:130px 0}
+.pad-sm{padding:90px 0}
+.sec-head{max-width:720px; margin:0 auto 66px; text-align:center}
+.sec-head .eyebrow{display:block; margin-bottom:18px}
+.sec-head h2{font-size:clamp(2.6rem,5.4vw,4.4rem); margin-bottom:18px; color:var(--cream)}
+.sec-head p{color:var(--cream-soft); font-size:1.1rem; font-weight:300}
+
+/* MANIFEST */
+.manifest{background:var(--bg-2); text-align:center; position:relative; overflow:hidden}
+.manifest::before{content:'XII'; position:absolute; top:50%; left:50%; transform:translate(-50%,-50%);
+  font-family:'Cormorant Garamond',serif; font-size:clamp(14rem,34vw,30rem); color:rgba(201,162,75,.05); pointer-events:none; line-height:1}
+.manifest .big{position:relative; font-family:'Cormorant Garamond',serif; font-size:clamp(1.8rem,3.8vw,3rem); line-height:1.36; max-width:920px; margin:0 auto; color:var(--cream); font-weight:400}
+.manifest .big em{font-style:italic; color:var(--brass)}
+.manifest-sign{position:relative; font-family:'Cormorant Garamond',serif; font-style:italic; color:var(--brass-soft); margin-top:36px; font-size:1.4rem}
+
+/* STORY */
+.story{background:var(--bg)}
+.story-grid{display:grid; grid-template-columns:1fr 1.1fr; gap:80px; align-items:center}
+.story-img{position:relative}
+.story-img img{width:100%; height:620px; object-fit:cover; filter:brightness(.78) saturate(1.05)}
+.story-img::after{content:''; position:absolute; inset:0; box-shadow:inset 0 0 120px rgba(26,16,18,.7)}
+.story-img .badge{position:absolute; bottom:-26px; right:-26px; background:var(--burgundy); color:var(--cream);
+  width:140px; height:140px; border-radius:50%; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; box-shadow:0 20px 50px rgba(0,0,0,.5); z-index:3}
+.story-img .badge .n{font-family:'Cormorant Garamond',serif; font-size:2.6rem; line-height:1; color:var(--brass-soft)}
+.story-img .badge .t{font-size:.6rem; letter-spacing:.2em; text-transform:uppercase; margin-top:4px}
+.story-txt .eyebrow{display:block; margin-bottom:18px}
+.story-txt h2{font-size:clamp(2.4rem,4.8vw,3.8rem); margin-bottom:26px; color:var(--cream)}
+.story-txt p{color:var(--cream-soft); margin-bottom:20px; font-weight:300}
+.story-txt .lead{font-family:'Cormorant Garamond',serif; font-size:1.5rem; font-style:italic; color:var(--cream); line-height:1.4}
+
+/* MENU */
+.menu{background:var(--bg-2)}
+.menu-tabs{display:flex; gap:8px; justify-content:center; margin-bottom:50px; flex-wrap:wrap}
+.menu-tab{font-family:'DM Sans',sans-serif; font-size:.74rem; letter-spacing:.18em; text-transform:uppercase; padding:11px 22px;
+  border:1px solid var(--line); border-radius:1px; color:var(--cream-soft); cursor:pointer; transition:.3s; background:none}
+.menu-tab:hover{border-color:var(--brass); color:var(--brass)}
+.menu-tab.active{background:var(--burgundy); border-color:var(--burgundy); color:var(--cream)}
+.menu-panel{display:none; max-width:860px; margin:0 auto}
+.menu-panel.active{display:block}
+.menu-item{display:flex; align-items:baseline; gap:18px; padding:22px 0; border-bottom:1px solid var(--line)}
+.menu-item:last-child{border-bottom:none}
+.menu-item .txt{flex:1}
+.menu-item .nm{font-family:'Cormorant Garamond',serif; font-size:1.6rem; font-weight:600; color:var(--cream)}
+.menu-item .nm em{color:var(--brass-soft); font-style:italic; font-size:.78em; margin-left:8px}
+.menu-item .ds{color:var(--cream-soft); font-size:.98rem; font-weight:300; margin-top:4px}
+.menu-foot{text-align:center; margin-top:46px; color:var(--cream-soft); font-style:italic; font-family:'Cormorant Garamond',serif; font-size:1.2rem}
+
+/* GALLERY */
+.gallery{background:var(--bg)}
+.gallery-grid{display:grid; grid-template-columns:repeat(4,1fr); grid-auto-rows:230px; gap:12px}
+.gallery-grid figure{overflow:hidden; position:relative}
+.gallery-grid img{width:100%; height:100%; object-fit:cover; filter:brightness(.66) saturate(1.05); transition:1.3s cubic-bezier(.2,.7,.2,1)}
+.gallery-grid figure:hover img{transform:scale(1.08); filter:brightness(.85) saturate(1.12)}
+.gallery-grid figure::after{content:''; position:absolute; inset:0; box-shadow:inset 0 0 70px rgba(26,16,18,.5); pointer-events:none}
+.gb1{grid-column:span 2; grid-row:span 2}
+.gb2{grid-column:span 2}
+.gb3{grid-column:span 1}
+.gb4{grid-column:span 1}
+.gb5{grid-column:span 2}
+
+/* LOCATION */
+.loc{background:var(--bg-3)}
+.loc-grid{display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:stretch}
+.loc-info .eyebrow{display:block; margin-bottom:18px}
+.loc-info h2{font-size:clamp(2.4rem,4.8vw,3.6rem); margin-bottom:24px; color:var(--cream)}
+.loc-info p{color:var(--cream-soft); margin-bottom:14px; font-weight:300}
+.loc-row{display:flex; gap:16px; margin:20px 0; align-items:baseline}
+.loc-row .k{font-size:.7rem; letter-spacing:.2em; text-transform:uppercase; color:var(--brass); min-width:120px; font-weight:500}
+.loc-row .v{color:var(--cream)}
+.hours{border-top:1px solid var(--line); margin-top:28px; padding-top:26px}
+.hours-row{display:flex; justify-content:space-between; padding:8px 0; border-bottom:1px dotted var(--line)}
+.hours-row span:first-child{color:var(--cream-soft); font-weight:300}
+.hours-row span:last-child{color:var(--brass-soft); font-family:'Cormorant Garamond',serif; font-size:1.1rem}
+.map-wrap{overflow:hidden; min-height:480px; border:1px solid var(--line)}
+.map-wrap iframe{width:100%; height:100%; min-height:480px; border:0; filter:invert(.9) hue-rotate(170deg) saturate(.8) brightness(.95)}
+
+/* CTA */
+.cta{position:relative; text-align:center; overflow:hidden}
+.cta-bg{position:absolute; inset:0; z-index:0}
+.cta-bg img{width:100%; height:100%; object-fit:cover; filter:brightness(.32) saturate(1.1)}
+.cta-bg::after{content:''; position:absolute; inset:0; background:rgba(26,16,18,.55)}
+.cta-inner{position:relative; z-index:2}
+.cta h2{font-size:clamp(2.6rem,5.6vw,4.6rem); margin-bottom:18px; color:var(--cream)}
+.cta h2 em{font-style:italic; color:var(--brass)}
+.cta p{color:var(--cream-soft); margin-bottom:32px; font-size:1.1rem; font-weight:300}
+
+/* FOOTER */
+footer{background:var(--bg); color:var(--cream-soft); padding:80px 0 36px; border-top:1px solid var(--line)}
+.foot-grid{display:grid; grid-template-columns:1.5fr 1fr 1fr; gap:50px; margin-bottom:50px}
+.foot-logo{font-family:'Cormorant Garamond',serif; font-size:2.1rem; color:var(--cream); margin-bottom:16px}
+.foot-logo span{color:var(--brass)}
+footer h4{font-size:.72rem; letter-spacing:.22em; text-transform:uppercase; color:var(--brass); margin-bottom:18px; font-weight:500}
+footer p{font-weight:300}
+footer a{color:var(--cream-soft); transition:.25s; display:block; margin-bottom:9px; font-weight:300}
+footer a:hover{color:var(--brass)}
+.foot-phone{font-family:'Cormorant Garamond',serif; font-size:1.7rem; color:var(--cream) !important}
+.foot-bottom{border-top:1px solid var(--line); padding-top:28px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; font-size:.84rem; color:rgba(242,232,218,.45)}
+
+/* RESERVATION SLIDE-IN PANEL */
+.res-overlay{position:fixed; inset:0; background:rgba(10,6,7,.6); backdrop-filter:blur(3px); z-index:200; opacity:0; pointer-events:none; transition:.4s}
+.res-overlay.open{opacity:1; pointer-events:auto}
+.res-panel{position:fixed; top:0; right:0; height:100%; width:min(440px,90vw); background:var(--bg-2); z-index:201;
+  transform:translateX(100%); transition:transform .5s cubic-bezier(.4,0,.2,1); padding:48px 40px; overflow-y:auto; border-left:1px solid var(--line)}
+.res-panel.open{transform:translateX(0)}
+.res-panel .close{position:absolute; top:24px; right:28px; background:none; border:none; color:var(--cream-soft); font-size:1.8rem; cursor:pointer; line-height:1; transition:.25s}
+.res-panel .close:hover{color:var(--brass)}
+.res-panel .eyebrow{display:block; margin-bottom:14px}
+.res-panel h3{font-size:2.4rem; color:var(--cream); margin-bottom:14px}
+.res-panel p{color:var(--cream-soft); font-weight:300; margin-bottom:28px}
+.res-phone{display:block; font-family:'Cormorant Garamond',serif; font-size:2.4rem; color:var(--brass); margin:8px 0 28px; transition:.25s}
+.res-phone:hover{color:var(--brass-soft)}
+.res-detail{display:flex; gap:14px; padding:14px 0; border-top:1px solid var(--line); align-items:baseline}
+.res-detail .k{font-size:.7rem; letter-spacing:.18em; text-transform:uppercase; color:var(--brass); min-width:96px}
+.res-detail .v{color:var(--cream); font-weight:300}
+
+.reveal{opacity:0; transform:translateY(40px)}
+
+@media (max-width:900px){
+  .nav-links{display:none}
+  .burger{display:flex}
+  .story-grid,.loc-grid,.foot-grid{grid-template-columns:1fr; gap:48px}
+  .story-img img{height:440px}
+  .story-img .badge{right:14px; bottom:-20px; width:110px; height:110px}
+  .gallery-grid{grid-template-columns:repeat(2,1fr); grid-auto-rows:200px}
+  .gb1{grid-column:span 2; grid-row:span 1}
+  .gb2,.gb5{grid-column:span 2}
+  .gb3,.gb4{grid-column:span 1}
+  .pad{padding:88px 0}
+}
+@media (prefers-reduced-motion:reduce){
+  .reveal{opacity:1 !important; transform:none !important}
+  .hero-bg img{transform:scale(1) !important}
+  html{scroll-behavior:auto}
+  *{scroll-behavior:auto !important}
+}
+</style>
+</head>
+<body>
+
+<header id="hdr">
+  <div class="wrap nav">
+    <a href="#top" class="logo">L'Osteria <span>12</span></a>
+    <nav class="nav-links">
+      <a href="#osteria">Osteria</a>
+      <a href="#menu">Menu</a>
+      <a href="#galerija">Galerija</a>
+      <a href="#kontakt">Kontakt</a>
+      <a class="btn nav-cta" id="navRes">Prenota</a>
+    </nav>
+    <button class="burger" id="burger" aria-label="Izbornik"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <div class="hero-bg"><img id="heroImg" src="https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?auto=format&fit=crop&w=2000&q=80" alt="Čaša crnog vina u toplom polumraku osterije"></div>
+  <div class="wrap hero-inner">
+    <span class="eyebrow">Zadar · Osteria &amp; Vinski podrum</span>
+    <h1><span class="word"><i>L'Osteria</i></span> <em><span class="word"><i>Dodici</i></span></em></h1>
+    <p class="hero-tag">Topla svjetlost, otvoreno vino i pasta koja se još puši. Mala talijanska osteria za duge zadarske večeri.</p>
+    <div class="hero-cta">
+      <a class="btn" id="heroRes">Rezerviraj stol · Prenota</a>
+      <a href="#menu" class="btn btn-brass">Carta &amp; Menu</a>
+    </div>
+  </div>
+</section>
+
+<section class="manifest pad" id="osteria">
+  <div class="wrap">
+    <p class="big reveal">Negdje između posljednjeg sunca nad Forumom i prve čaše crvenog počinje naša večer. Tijesto se reže ručno, umak krčka polako, a podrum čuva vina koja čekaju pravi trenutak. <em>Sjednite. Ostanite. Ovo nije obrok — ovo je večer.</em></p>
+    <p class="manifest-sign reveal">— L'Osteria 12, Zadar</p>
+  </div>
+</section>
+
+<section class="story pad" id="prica">
+  <div class="wrap story-grid">
+    <div class="story-img reveal">
+      <img src="https://images.unsplash.com/photo-1547595628-c61a29f496f0?auto=format&fit=crop&w=1100&q=80" alt="Boce vina u toplo osvijetljenom podrumu">
+      <div class="badge"><span class="n">XII</span><span class="t">Tavoli</span></div>
+    </div>
+    <div class="story-txt">
+      <span class="eyebrow reveal">La nostra storia</span>
+      <h2 class="reveal">Vino, vatra<br>i dvanaest stolova</h2>
+      <p class="lead reveal">Otvorili smo osteriju kakvu smo i sami htjeli posjećivati — malenu, toplu i punu vina.</p>
+      <p class="reveal">U uskoj uličici staroga Zadra, iza teških drvenih vrata, krije se prostor od svega dvanaest stolova. Kamene zidove griju svijeće, a police su pune boca iz malih talijanskih i istarskih podruma koje sami biramo.</p>
+      <p class="reveal">Kuhinja je jednostavna i poštena: domaća pasta, sporo pirjani umaci i sezonske namirnice s tržnice. Uz svako jelo preporučamo čašu vina — jer u osteriji vino i hrana nikad ne idu odvojeno. <em style="color:var(--brass-soft); font-style:italic">Salute.</em></p>
+    </div>
+  </div>
+</section>
+
+<section class="menu pad" id="menu">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Il Menu</span>
+      <h2>Carta della casa</h2>
+      <p>Birajte po sljedovima — sve se priprema svježe, fatto in casa. Bez cijena: pitajte za dnevnu ponudu.</p>
+    </div>
+    <div class="menu-tabs">
+      <button class="menu-tab active" data-t="antipasti">Antipasti</button>
+      <button class="menu-tab" data-t="pasta">Pasta</button>
+      <button class="menu-tab" data-t="secondi">Secondi</button>
+      <button class="menu-tab" data-t="dolci">Dolci</button>
+      <button class="menu-tab" data-t="vino">Vino</button>
+    </div>
+
+    <div class="menu-panel active" data-p="antipasti">
+      <div class="menu-item"><div class="txt"><div class="nm">Tagliere misto <em>antipasto</em></div><div class="ds">Daska talijanskih pršuta, salama i zrelih sireva s domaćim kruhom i maslinama</div></div></div>
+      <div class="menu-item"><div class="txt"><div class="nm">Burrata e pomodorini</div><div class="ds">Kremasta burrata, konfitirana rajčica, bosiljak i maslinovo ulje s otoka</div></div></div>
+      <div class="menu-item"><div class="txt"><div class="nm">Carpaccio di manzo</div><div class="ds">Tanko rezana sirova govedina, rikola, parmezan i kapljice limuna</div></div></div>
+      <div class="menu-item"><div class="txt"><div class="nm">Polpette al sugo</div><div class="ds">Mesne okruglice u domaćem umaku od rajčice, s prepečenim kruhom</div></div></div>
+    </div>
+
+    <div class="menu-panel" data-p="pasta">
+      <div class="menu-item"><div class="txt"><div class="nm">Tagliatelle al ragù</div><div class="ds">Domaće tagliatelle s ragùom koji se krčka pet sati</div></div></div>
+      <div class="menu-item"><div class="txt"><div class="nm">Cacio e pepe</div><div class="ds">Rimski klasik: pecorino i svježe mljeveni papar, ništa više</div></div></div>
+      <div class="menu-item"><div class="txt"><div class="nm">Spaghetti alle vongole</div><div class="ds">Špageti s kvarnerskim kućicama, bijelo vino, češnjak i peršin</div></div></div>
+      <div class="menu-item"><div class="txt"><div class="nm">Gnocchi al gorgonzola</div><div class="ds">Domaći njoki u kremi gorgonzole s orasima i kaduljom</div></div></div>
+      <div class="menu-item"><div class="txt"><div class="nm">Risotto al tartufo</div><div class="ds">Kremasti rižoto s istarskim tartufom i parmezanom</div></div></div>
+    </div>
+
+    <div class="menu-panel" data-p="secondi">
+      <div class="menu-item"><div class="txt"><div class="nm">Branzino al forno</div><div class="ds">Cijeli lokalni brancin pečen s rajčicom, krumpirom i maslinama</div></div></div>
+      <div class="menu-item"><div class="txt"><div class="nm">Tagliata di manzo</div><div class="ds">Rezani biftek na rikoli, hrustavi parmezan i balsamico redukcija</div></div></div>
+      <div class="menu-item"><div class="txt"><div class="nm">Ossobuco alla milanese</div><div class="ds">Sporo pirjana teleća koljenica s gremolatom i šafranskim rižotom</div></div></div>
+      <div class="menu-item"><div class="txt"><div class="nm">Pollo alla cacciatora</div><div class="ds">Pile na lovački, pirjano u rajčici, vinu i začinskom bilju</div></div></div>
+    </div>
+
+    <div class="menu-panel" data-p="dolci">
+      <div class="menu-item"><div class="txt"><div class="nm">Tiramisù della nonna</div><div class="ds">Po obiteljskom receptu, s mascarponeom i pravim espressom</div></div></div>
+      <div class="menu-item"><div class="txt"><div class="nm">Panna cotta ai frutti di bosco</div><div class="ds">Svilenkasta panna cotta s umakom od šumskog voća</div></div></div>
+      <div class="menu-item"><div class="txt"><div class="nm">Affogato al caffè</div><div class="ds">Vanilijev sladoled preliven vrućim espressom</div></div></div>
+    </div>
+
+    <div class="menu-panel" data-p="vino">
+      <div class="menu-item"><div class="txt"><div class="nm">Rossi <em>crvena</em></div><div class="ds">Chianti, Montepulciano d'Abruzzo, Plavac mali i Teran iz susjedne Istre</div></div></div>
+      <div class="menu-item"><div class="txt"><div class="nm">Bianchi <em>bijela</em></div><div class="ds">Vermentino, Pinot Grigio, istarska Malvazija i pošip iz Dalmacije</div></div></div>
+      <div class="menu-item"><div class="txt"><div class="nm">Bollicine &amp; Prosecco</div><div class="ds">Pjenušci za početak ili kraj — uvijek dobro ohlađeni</div></div></div>
+      <div class="menu-item"><div class="txt"><div class="nm">Amari, Grappa &amp; Caffè</div><div class="ds">Limoncello, amaro, grappa i pravi talijanski espresso za zatvaranje večeri</div></div></div>
+    </div>
+
+    <p class="menu-foot reveal">Za alergene i preporuke uz vino — pitajte naše osoblje.</p>
+  </div>
+</section>
+
+<section class="gallery pad" id="galerija">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">La galleria</span>
+      <h2>Večeri u osteriji</h2>
+      <p>Polumrak, svijeće i vino — atmosfera koja se ne fotografira, nego proživljava.</p>
+    </div>
+    <div class="gallery-grid">
+      <figure class="gb1 reveal"><img src="https://images.unsplash.com/photo-1551183053-bf91a1d81141?auto=format&fit=crop&w=1300&q=80" alt="Tanjur talijanske paste"></figure>
+      <figure class="gb2 reveal"><img src="https://images.unsplash.com/photo-1568644396922-5c3bfae12521?auto=format&fit=crop&w=1100&q=80" alt="Točenje crvenog vina u čašu"></figure>
+      <figure class="gb3 reveal"><img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=800&q=80" alt="Antipasti daska"></figure>
+      <figure class="gb4 reveal"><img src="https://images.unsplash.com/photo-1466978913421-dad2ebd01d17?auto=format&fit=crop&w=800&q=80" alt="Svijeće i čaše na stolu"></figure>
+      <figure class="gb5 reveal"><img src="https://images.unsplash.com/photo-1533777324565-a040eb52facd?auto=format&fit=crop&w=1100&q=80" alt="Kamene uličice staroga Zadra navečer"></figure>
+    </div>
+  </div>
+</section>
+
+<section class="loc pad" id="kontakt">
+  <div class="wrap loc-grid">
+    <div class="loc-info">
+      <span class="eyebrow reveal">Dove siamo</span>
+      <h2 class="reveal">Naći ćete nas<br>u starom gradu</h2>
+      <p class="reveal">Iza teških drvenih vrata u uskoj kamenoj uličici, nedaleko od zadarskog Foruma. Stolova je samo dvanaest — rezervaciju toplo preporučamo.</p>
+      <div class="loc-row reveal"><span class="k">Adresa</span><span class="v">Stari grad, Zadar</span></div>
+      <div class="loc-row reveal"><span class="k">Telefon</span><span class="v"><a href="tel:+385958268194">+385 95 826 8194</a></span></div>
+      <div class="loc-row reveal"><span class="k">Rezervacije</span><span class="v">Telefonom ili putem Instagrama</span></div>
+      <div class="hours reveal">
+        <div class="hours-row"><span>Ponedjeljak</span><span>Chiuso</span></div>
+        <div class="hours-row"><span>Utorak – Petak</span><span>17:00 – 23:00</span></div>
+        <div class="hours-row"><span>Subota</span><span>12:00 – 23:30</span></div>
+        <div class="hours-row"><span>Nedjelja</span><span>12:00 – 22:00</span></div>
+      </div>
+    </div>
+    <div class="map-wrap reveal">
+      <iframe src="https://maps.google.com/maps?q=L'Osteria+12+Zadar&output=embed" loading="lazy" title="Lokacija L'Osteria 12 Zadar"></iframe>
+    </div>
+  </div>
+</section>
+
+<section class="cta pad">
+  <div class="cta-bg"><img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=2000&q=80" alt="Topla osteria u polumraku"></div>
+  <div class="wrap cta-inner">
+    <h2 class="reveal">Pridružite se <em>za stolom</em></h2>
+    <p class="reveal">Otvorit ćemo dobru bocu i pripremiti pastu. Vi samo dođite.</p>
+    <a class="btn reveal" id="ctaRes">Rezerviraj stol · Prenota</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-logo">L'Osteria <span>12</span></div>
+        <p>Intimna talijanska osteria i vinski podrum u srcu staroga Zadra. Domaća pasta, birana vina i tople večeri.</p>
+        <p style="margin-top:14px; font-family:'Cormorant Garamond',serif; font-style:italic; color:var(--brass-soft); font-size:1.2rem">Mangiare · Bere · Vivere</p>
+      </div>
+      <div>
+        <h4>Osteria</h4>
+        <a href="#osteria">Naša priča</a>
+        <a href="#menu">Menu &amp; Carta</a>
+        <a href="#galerija">Galerija</a>
+        <a href="#kontakt">Kontakt</a>
+      </div>
+      <div>
+        <h4>Rezervacije</h4>
+        <a href="tel:+385958268194" class="foot-phone">+385 95 826 8194</a>
+        <p style="margin-top:10px">Stari grad, Zadar</p>
+        <p>Uto–Ned · navečer</p>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 L'Osteria 12 · Zadar</span>
+      <span>Con amore · Rezervacije: +385 95 826 8194</span>
+    </div>
+  </div>
+</footer>
+
+<!-- Reservation slide-in -->
+<div class="res-overlay" id="resOverlay"></div>
+<aside class="res-panel" id="resPanel" aria-hidden="true">
+  <button class="close" id="resClose" aria-label="Zatvori">&times;</button>
+  <span class="eyebrow">Prenota un tavolo</span>
+  <h3>Rezervirajte stol</h3>
+  <p>Samo dvanaest stolova — najbolje je nazvati izravno. Rado ćemo vam pronaći savršen termin.</p>
+  <a href="tel:+385958268194" class="res-phone">+385 95 826 8194</a>
+  <div class="res-detail"><span class="k">Radno vrijeme</span><span class="v">Uto–Pet 17–23 · Sub 12–23:30 · Ned 12–22</span></div>
+  <div class="res-detail"><span class="k">Lokacija</span><span class="v">Stari grad, Zadar</span></div>
+  <div class="res-detail"><span class="k">Napomena</span><span class="v">Za veće grupe javite se dan ranije</span></div>
+  <a href="tel:+385958268194" class="btn" style="margin-top:30px; width:100%; text-align:center">Pozovi sada</a>
+</aside>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+<script>
+const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// Header
+const hdr=document.getElementById('hdr');
+const onScroll=()=>hdr.classList.toggle('scrolled', window.scrollY>40);
+onScroll(); window.addEventListener('scroll',onScroll,{passive:true});
+
+// Menu tabs
+document.querySelectorAll('.menu-tab').forEach(tab=>{
+  tab.addEventListener('click',()=>{
+    document.querySelectorAll('.menu-tab').forEach(t=>t.classList.remove('active'));
+    document.querySelectorAll('.menu-panel').forEach(p=>p.classList.remove('active'));
+    tab.classList.add('active');
+    const panel=document.querySelector('.menu-panel[data-p="'+tab.dataset.t+'"]');
+    panel.classList.add('active');
+    if(!reduced && window.gsap){
+      gsap.fromTo(panel.querySelectorAll('.menu-item'),{opacity:0,y:18},{opacity:1,y:0,duration:.6,stagger:.06,ease:'power2.out'});
+    }
+  });
+});
+
+// Reservation panel
+const overlay=document.getElementById('resOverlay');
+const panel=document.getElementById('resPanel');
+const openRes=()=>{overlay.classList.add('open'); panel.classList.add('open'); panel.setAttribute('aria-hidden','false');};
+const closeRes=()=>{overlay.classList.remove('open'); panel.classList.remove('open'); panel.setAttribute('aria-hidden','true');};
+['navRes','heroRes','ctaRes'].forEach(id=>document.getElementById(id).addEventListener('click',openRes));
+document.getElementById('resClose').addEventListener('click',closeRes);
+overlay.addEventListener('click',closeRes);
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeRes();});
+
+// Burger
+document.getElementById('burger').addEventListener('click',()=>{
+  document.getElementById('menu').scrollIntoView({behavior: reduced?'auto':'smooth'});
+});
+
+if(!reduced){
+  const lenis=new Lenis({lerp:0.085, smoothWheel:true});
+  function raf(t){lenis.raf(t); requestAnimationFrame(raf);}
+  requestAnimationFrame(raf);
+  gsap.registerPlugin(ScrollTrigger);
+  lenis.on('scroll', ScrollTrigger.update);
+
+  // Hero zoom-on-load
+  gsap.to('#heroImg',{scale:1, duration:2.6, ease:'power2.out'});
+  // Word reveal
+  gsap.from('.hero h1 .word i',{yPercent:115, duration:1.1, ease:'power4.out', stagger:0.12, delay:0.3});
+  gsap.from('.hero .eyebrow, .hero-tag, .hero-cta',{y:34, opacity:0, duration:1, ease:'power3.out', stagger:0.12, delay:0.7});
+
+  gsap.utils.toArray('.reveal').forEach(el=>{
+    gsap.to(el,{y:0, opacity:1, duration:1, ease:'power3.out', scrollTrigger:{trigger:el, start:'top 88%'}});
+  });
+} else {
+  document.querySelectorAll('.reveal').forEach(el=>{el.style.opacity=1; el.style.transform='none';});
+  document.getElementById('heroImg').style.transform='scale(1)';
+}
+</script>
+</body>
+</html>
